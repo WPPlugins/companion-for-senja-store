@@ -1,0 +1,75 @@
+=== Companion for Senja Store ===
+Contributors: arramuse
+Tags: woocommerce, starter content, schema, llms.txt, webmcp
+Requires at least: 6.4
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 1.1.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Companion for the Senja Store theme: JSON example content import, Schema.org JSON-LD SEO, llms.txt and WebMCP agent support, and head cleanup.
+
+== Description ==
+
+**Companion for Senja Store** provides optional site functionality designed to pair with the [Senja Store](https://github.com/arramuse-lab/SenjaStore-WordPressTheme) WordPress theme by Arramuse Lab, keeping site features out of the theme so the theme stays presentation-only.
+
+The importer is most useful with Senja Store active. The SEO, Agentic Browsing, and head cleanup modules work with any theme, and every module can be switched off individually.
+
+= Features =
+
+* **Example Content Uploader (`Appearance → Senja Store Importer`)** — Upload a custom `.json` example content file, download the bundled template, or import built-in starter pages, blog posts, WooCommerce sample products, and Senja Store Customizer presets with duplicate protection.
+* **Technical SEO & Schema.org JSON-LD** — Outputs clean meta descriptions, non-singular canonical URLs, `noindex, follow` on search and 404 views via `wp_robots`, Open Graph & Twitter Card tags, structured Schema.org JSON-LD `@graph` (`Organization`/`OnlineStore`, `WebSite`, `BreadcrumbList`, `BlogPosting`, `WebPage`, `CollectionPage`), and WooCommerce `MerchantReturnPolicy` enrichment. Automatically yields if Yoast SEO, Rank Math, AIOSEO, SEOPress, or The SEO Framework is active.
+* **Agentic Browsing & WebMCP** — Serves dynamic `/llms.txt` and `/.well-known/ard.json` manifests, outputs `<link rel="ard">`, adds Declarative WebMCP attributes to the primary search form and comment form, and registers the progressive-enhancement Imperative WebMCP `get_page_summary` tool.
+* **Optional WordPress Head & Emoji Cleanup** — Removes legacy WordPress head links (`rsd_link`, `wlwmanifest_link`, `wp_generator`, `wp_shortlink_wp_head`) and core emoji scripts/styles (including WordPress 6.4+ `wp_enqueue_emoji_styles`) to lower page payload size.
+* **Module switches** — Enable or disable SEO, Agentic Browsing, and head cleanup from `Appearance → Senja Store Importer`, or with the `companion_senja_module_enabled` filter.
+
+= Privacy =
+
+This plugin does not contact any external service, does not track users, and does not store personal data. The `/llms.txt` and `/.well-known/ard.json` files only list content that is already public on your site (published pages, posts, and product categories).
+
+== Installation ==
+
+1. Upload `companion-for-senja-store.zip` via **Plugins → Add New Plugin → Upload Plugin**, or extract the `companion-for-senja-store` directory into `/wp-content/plugins/`.
+2. Activate the plugin through the **Plugins** menu in WordPress.
+3. Visit **Appearance → Senja Store Importer** to upload or import example content, switch modules on or off, and open the Customizer options.
+
+== Frequently Asked Questions ==
+
+= Does this plugin require the Senja Store theme? =
+
+No. All modules load with any theme. The example content and Customizer presets are designed for Senja Store, so they look best with that theme active.
+
+= Does this plugin conflict with Yoast SEO or Rank Math? =
+
+No. The built-in SEO and Schema.org JSON-LD module automatically detects Yoast SEO, Rank Math, All in One SEO, SEOPress, and The SEO Framework and disables its own meta/schema output to avoid duplicate tags. You can also switch the module off entirely.
+
+= Will importing example content overwrite my existing posts or pages? =
+
+No. The importer checks existing slugs before creating pages, posts, or WooCommerce products and safely skips duplicates.
+
+= What happens when I delete the plugin? =
+
+Plugin settings and cached data are removed. Content you imported (pages, posts, products, media) and theme Customizer settings are kept.
+
+== Changelog ==
+
+= 1.1.0 =
+* Renamed to Companion for Senja Store (new slug and text domain: companion-for-senja-store).
+* Added per-module on/off switches for SEO, Agentic Browsing, and head cleanup (Appearance > Senja Store Importer) plus the `companion_senja_module_enabled` filter.
+* Added uninstall routine that removes plugin settings and cached data.
+* Fixed: /llms.txt now uses a plain-text ellipsis instead of an HTML entity.
+* Fixed: Open Graph placeholder image fallback is only used when the Senja Store theme is active.
+* Removed obsolete emoji DNS prefetch filter (no longer added by WordPress core).
+
+= 1.0.0 =
+* Initial release extracted from Senja Store for clean separation between theme presentation and plugin functionality.
+* Added Appearance > Senja Store Importer (.json upload, template download, one-click built-in import).
+* Added Technical SEO, Open Graph/Twitter Cards, and Schema.org JSON-LD graph with WooCommerce MerchantReturnPolicy enrichment.
+* Added Agentic Browsing (/llms.txt, /.well-known/ard.json, Declarative & Imperative WebMCP).
+* Added WordPress 6.4+ aware head and emoji cleanup.
+
+== Upgrade Notice ==
+
+= 1.1.0 =
+Adds module on/off switches and an uninstall routine. All modules stay enabled by default.
